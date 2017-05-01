@@ -38,8 +38,7 @@ In this tutorial we will develop a "closed-loop" controller for Turtlebot and te
     * Note that for 2D mobile robots, we usually control the linear and angular speeds (v, ѡ).
     * Read documentations of the frequently used message types, like Twist, Pose, Pose2D.
     * The provided code is directly getting poses from the simulator. Make sure to understand what the robot_state_callback() function is doing.
-    * Use your favorite tracking control. Some references:
-        * [Tracking control](http://ieeexplore.ieee.org/abstract/document/126006/)
+    * Use your favorite tracking control. Some references: [Tracking control](http://ieeexplore.ieee.org/abstract/document/126006/)
 
 2. Create a new python script "simple_trajectory_publisher.py". Write code to publish a pre-defined trajectory.
     * Start with a list of "via points". Each time publish a via point (x, y, theta). Publish the next point when the current goal is reached.
@@ -53,3 +52,6 @@ In this tutorial we will develop a "closed-loop" controller for Turtlebot and te
     * You probably defined some parameters for your controller. Try to pass values of these parameters from the launch file using <param/> tag. See launch files from other packages (e.g. turtlebot_bringup->minimal.launch) for examples. Your controller needs to get these parameters using `rospy.get_param()`.
 
 5. Test your controller! Go to the "scripts" folder and make the python files executable: `chmod a+x *.py`. Then launch the test: `roslaunch tutorial0 test_controller.launch`.
+
+## State Machine ##
+Coming soon...
