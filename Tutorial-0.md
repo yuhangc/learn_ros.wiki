@@ -8,13 +8,9 @@ Pre-requisite:
 
 2. It is recommended to use and IDE for developing your code. I personally like [CLion](https://www.jetbrains.com/clion/) from JetBrains. If you are a student, you can get it for free. CLion is a cross-platform IDE for C and C++, and it also supports Python now. We'll be using both C++ and Python throughout the tutorials, so this is the perfect IDE. Information of other IDE's can be found [here](http://wiki.ros.org/IDEs).
 
-    * Download and install CLion. When asked whether to create a desktop entity, select yes. Next we need to do some additional setup to let CLion know about the ROS environment. Find the Desktop file (usually named "jetbrains-clion.desktop") located at `~/.local/share/applications`, and open it with a text editor. Find the line:
+    * Download and install CLion. When asked whether to create a desktop entity, select yes. Next we need to do some additional setup to let CLion know about the ROS environment. Find the Desktop file (usually named "jetbrains-clion.desktop") located at `~/.local/share/applications`, and open it with a text editor. Find the line: `Exec="/home/your_user_name/apps/clion-some_version/bin/clion.sh" %f`
 
-`Exec="/home/your_user_name/apps/clion-some_version/bin/clion.sh" %f`
-
-    * and change it to:
-
-`Exec=bash -i -c "/home/your_user_name/apps/clion-some_version/bin/clion.sh" %f`
+    * and change it to: `Exec=bash -i -c "/home/your_user_name/apps/clion-some_version/bin/clion.sh" %f`
 
     * This will load the ROS environment variables as defined in your .bashrc file.
 
