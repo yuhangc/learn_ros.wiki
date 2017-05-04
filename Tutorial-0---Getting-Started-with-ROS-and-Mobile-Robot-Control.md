@@ -49,5 +49,24 @@ In this tutorial we will develop a "closed-loop" controller for Turtlebot and te
 
 5. Test your controller! Go to the "scripts" folder and make the python files executable: `chmod a+x *.py`. Then launch the test: `roslaunch tutorial0 test_controller.launch`.
 
-## State Machine ##
-Coming soon...
+## Control Robot Behaviors with State Machine ##
+
+In this tutorial, you will create a supervisory controller that enables the Turtlebot to navigate from one position to a target position in the simulated world. To simplify the problem and avoid doing real path planning, we would like the robot to go straight to the target when possible. If there is an obstacle along the way, the robot should try to go around by bumping along the boundary of the obstacle, as illustrated in the image. This behavior is very similar to an iRobot if you ever used one.
+
+<img style="float: center;" src="https://github.com/yuhangc/learn_ros/blob/master/resources/tutorial0_fig0.jpg" width="300">
+
+1. Modify your "robot_controller.py":
+    * Create a subscriber that subscribes to the topic "/robot_controller/enable_controller" of type Bool.
+    * In the subscriber callback function, assign the message value to a variable (e.g. self.flag_enabled).
+    * In the main loop, add in logic that: if the controller is enabled, calculate and publish control commands; otherwise, do not publish anything.
+
+2. Complete "robot_supervisor.py" to accomplish the desired behavior:
+    * Initially the robot should be stationary. It starts to move either after certain time (5 seconds after start), or upon receiving a message (e.g. /start_move).
+    * You should interpolate between the goal position and the initial position to obtain a list of via points. Send these via points to your closed-loop controller one by one. Finally send the goal pose when the robot is sufficiently close to the goal.
+    * When interpolating, only interpolate the (x, y) positions. The orientation should be pointing towards the goal position.
+    * Use the bumper event to check for collision with obstacles. After a collision happens, the robot should try to move along the boundary of the obstacle (either clockwise of counter-clockwise). The exact behavior is up to your choice. But the robot should resume moving towards goal when it thinks that the obstacle is cleared.
+    * Feel free to modify the pre-defined states.
+    * Feel free to add subscribers/publishers, even additional nodes.
+    * After the goal is reached (within some tolerance), the robot should just stop.
+
+3. Complete the launch file "test_supervisor.launch" and test your code!
