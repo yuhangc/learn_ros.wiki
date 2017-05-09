@@ -34,7 +34,7 @@ In this tutorial, you will develop a teleoperation controller that uses measurem
     * Complete the initialization. Some parameters are already initialized for you. Feel free to change/add more parameters.
     * Define callback functions related to the subscribers.
     * Complete function `euler_from_imu()` that computes roll, pitch, yaw angles from IMU data. Some tutorials on this: [Simple Calculation](https://theccontinuum.com/2012/09/24/arduino-imu-pitch-roll-from-accelerometer/), [Complementary Filter](https://stanford.edu/class/ee267/lectures/lecture10.pdf), [More Details](http://www.camelsoftware.com/2016/02/20/imu-maths/).
-    * Complete function `calculate_control` that calculates the desired velocities. A guideline is provided, the general idea is to set linear and angular velocities proportional to pitch and roll angles (with some deadband).
+    * Complete function `calculate_control()` that calculates the desired velocities. A guideline is provided, the general idea is to set linear and angular velocities proportional to pitch and roll angles (with some deadband).
 
 4. Complete the launch file "test_teleop.launch".
 
