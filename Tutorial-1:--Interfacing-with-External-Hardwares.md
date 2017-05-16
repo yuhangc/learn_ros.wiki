@@ -42,8 +42,25 @@ In this tutorial, you will develop a teleoperation controller that uses measurem
 
 6. (Optional) Think about other ways that you can use the IMU data to control the robot, e.g., use gestures. Implement your own teleoperation controller!
 
-## Using Data Acquisition Devices (Optional) ##
+## Using Data Acquisition Devices (Optional, only works with MCC USB devices) ##
 Arduino itself can be used as a data acquisition device: it can read various sensor signals and send the signals to computers via serial communication. However, there may be cases where you need to use other data acquisition devices like NI DAQs. These DAQs usually results in better performance, like higher frequency (>1000Hz), higher resolution (16~32 bit, while Arduino's analog read is only 10 bit), true analog outputs (Arduino's analog write is actually PWM, not real analog signal).
 
-In this tutorial, you will develop code that interacts with a DAQ device.
-To be continued...
+In this tutorial, you will develop code that interacts with a DAQ device and controls a vibration motor. We will be working with Measurement Computing [USB-3100 Series](https://www.mccdaq.com/usb-data-acquisition/USB-3100-Series.aspx).
+
+1. Follow the instructions on the [MCC USB driver page](https://github.com/wjasper/Linux_Drivers/tree/master/USB/mcc-libusb) to install the driver. You may need to reboot the computer to use the drivers.
+
+2. Update the CMakeList.txt file:
+    * Set the sources and headers for the haptics node by completing the `set(HAPTIC_NODE_SOURCES code.cpp)` and `set(HAPTIC_NODE_HEADERS header.h)` command.
+    * Commands for adding the executable is already provided. Just un-comment them. Note that in order to compile, we need to link to libraries usb-1.0, hidapi-libusb and mccusb.
+    * Unlike the Arduino example, here you don't need to specify the additional include directories because you have installed the mcc-usb library to the "standard" paths that cmake will look for.
+
+3. Read and complete "haptic_usb.cpp":
+    * Read and understand how to initialize the DAQ device in the `init()` function.
+    * Read and understand the state machine in the `update()` function.
+    * Complete the `render()` function. You only need to write one line of code to calculate the desired amplitude.
+
+4. Test your code and tune parameters to get good haptic effects:
+    * Run the node with the launch file "test_haptic.launch". You can tune the parameters in the launch file.
+    * Publish strings "effect0" and "effect1" to the topic "/haptic_control" in a terminal to turn on different haptic effects.
+
+5. (Optional) Modify the code to display "asymmetric vibration". Here is an [example](https://github.com/yuhangc/ford_project/blob/master/src/haptic_USB.cpp) of how that's implemented (for multiple actuators). The theory behind is explained [here](http://ieeexplore.ieee.org/abstract/document/7463151/).
